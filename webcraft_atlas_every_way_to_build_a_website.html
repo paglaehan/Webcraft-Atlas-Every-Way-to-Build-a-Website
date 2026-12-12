@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebCraft Atlas — Every Way to Build a Website</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & smooth transitions */
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .card-hover {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+        }
+        .meter-bar {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Custom subtle pattern background */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">WebCraft<span class="text-brand-600 dark:text-brand-400">Atlas</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60">2026 Edition</span>
+                </div>
+            </a>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openQuizModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-500/25 transition-all cursor-pointer">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Find My Match</span>
+                </button>
+
+                <button onclick="openVercelModal()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+                    <span>Vercel + GitHub Guide</span>
+                </button>
+
+                <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-grid-pattern border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs text-xs font-medium text-slate-600 dark:text-slate-300 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Honest trade-offs across coding, budget, time, and maintenance</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+                    Every Way to Build a Website, <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-violet-600 dark:from-brand-400 dark:to-violet-400">Decoded.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                    Whether you're launching in an afternoon with AI or architecting a global full-stack platform, explore the true monetary cost, technical difficulty, strengths, and hidden catches of every modern web approach.
+                </p>
+
+                <!-- Quick Stats / Legend Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                        <i data-lucide="code-2" class="w-4 h-4 text-brand-500"></i>
+                        <strong>9</strong> Core Methodologies
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                        <i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i>
+                        Real <strong>2026</strong> Pricing Tiers
+                    </span>
+                    <button onclick="openVercelModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 shadow-2xs cursor-pointer transition-colors">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-violet-500"></i>
+                        <span><strong>Vercel</strong> Compatibility Rated</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Explorer -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Filter, Search & Sort Control Panel -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xs mb-8">
+            <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+                
+                <!-- Category Pills -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="categoryFilters">
+                    <button data-cat="all" class="cat-btn active px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white whitespace-nowrap transition-colors cursor-pointer">
+                        All Methods (9)
+                    </button>
+                    <button data-cat="nocode" class="cat-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 whitespace-nowrap transition-colors cursor-pointer">
+                        No-Code & Visual
+                    </button>
+                    <button data-cat="ai" class="cat-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 whitespace-nowrap transition-colors cursor-pointer">
+                        AI & Vibe Coding
+                    </button>
+                    <button data-cat="cms" class="cat-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 whitespace-nowrap transition-colors cursor-pointer">
+                        CMS & E-Commerce
+                    </button>
+                    <button data-cat="code" class="cat-btn px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 whitespace-nowrap transition-colors cursor-pointer">
+                        Code & Frameworks
+                    </button>
+                </div>
+
+                <!-- Search & Sort Controls -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-1 sm:w-60">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" placeholder="Search tools (e.g. Next.js, Wix)..." class="w-full pl-9 pr-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
+                    </div>
+
+                    <select id="sortSelect" aria-label="Sort methodologies" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-700 dark:text-slate-200 cursor-pointer">
+                        <option value="default">Sort: Recommended Flow</option>
+                        <option value="tech-asc">Technical Difficulty: Easiest First</option>
+                        <option value="tech-desc">Technical Difficulty: Hardest First</option>
+                        <option value="cost-asc">Monetary Cost: Cheapest First</option>
+                        <option value="cost-desc">Monetary Cost: Highest First</option>
+                        <option value="speed-asc">Time to Launch: Fastest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Secondary Difficulty Filters -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Quick Filters:</span>
+                    <button id="filterFreeOnly" class="toggle-chip px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:border-emerald-400 transition-colors cursor-pointer">
+                        $0 Free Hosting Possible
+                    </button>
+                    <button id="filterNoCodeOnly" class="toggle-chip px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:border-brand-400 transition-colors cursor-pointer">
+                        Zero Coding Required
+                    </button>
+                    <button id="filterVercelNative" class="toggle-chip px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:border-violet-400 transition-colors cursor-pointer">
+                        Ideal for GitHub + Vercel
+                    </button>
+                </div>
+                <div class="text-slate-500 dark:text-slate-400" id="resultsCount">
+                    Showing 9 methodologies
+                </div>
+            </div>
+        </div>
+
+        <!-- Methodologies Grid -->
+        <div id="methodsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injected dynamically by JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">No matching methods found</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try clearing some quick filters or searching with a broader keyword.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition-colors cursor-pointer">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Floating Side-by-Side Comparison Bar -->
+    <div id="compareBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-3xl bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 hidden transition-all">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-300 flex items-center gap-1">
+                    <i data-lucide="scale" class="w-4 h-4"></i> Compare (<span id="compareCount">0</span>/3):
+                </span>
+                <div id="comparePills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="clearCompare()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-700/60 transition-colors cursor-pointer">
+                    Clear
+                </button>
+                <button onclick="openCompareModal()" id="openCompareBtn" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-400 text-white shadow-sm transition-colors cursor-pointer">
+                    Compare Side-by-Side
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with GitHub + Vercel Quick Tip -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-display font-bold text-base text-slate-900 dark:text-white">WebCraft Atlas</span>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                        Built as a zero-dependency single-file HTML/Tailwind/JS site—ready to push straight to GitHub and deploy to Vercel in seconds.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openVercelModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+                        How to Host This on Vercel
+                    </button>
+                    <button onclick="openQuizModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 transition-colors cursor-pointer">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Take 30s Recommender Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Deep-Dive Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-fadeIn">
+            <div id="detailModalContent"></div>
+        </div>
+    </div>
+
+    <!-- 2. "Find Your Ideal Method" Quiz Modal -->
+    <div id="quizModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('quizModal')" aria-label="Close quiz" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Interactive Recommender
+            </div>
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Find Your Ideal Website Stack</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Answer 3 quick questions and we'll match you with the top methodologies tailored to your situation.</p>
+
+            <div id="quizBody" class="space-y-5">
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">1. What is your comfort level with coding?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" data-q="skill">
+                        <button type="button" data-val="none" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Zero Code</div>
+                            <div class="text-slate-500 dark:text-slate-400">Drag & drop or prompts only</div>
+                        </button>
+                        <button type="button" data-val="basic" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">HTML / CSS / AI-Assisted</div>
+                            <div class="text-slate-500 dark:text-slate-400">Can tweak code & use Git</div>
+                        </button>
+                        <button type="button" data-val="pro" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Full Developer</div>
+                            <div class="text-slate-500 dark:text-slate-400">Comfortable with JS/TS & APIs</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">2. What is your monthly hosting & platform budget?</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" data-q="budget">
+                        <button type="button" data-val="free" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">$0 / Free Tier</div>
+                            <div class="text-slate-500 dark:text-slate-400">Hobby, portfolio, or MVP</div>
+                        </button>
+                        <button type="button" data-val="low" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">$10 – $35 / mo</div>
+                            <div class="text-slate-500 dark:text-slate-400">Small business or creator</div>
+                        </button>
+                        <button type="button" data-val="scale" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">$40+ / Scalable</div>
+                            <div class="text-slate-500 dark:text-slate-400">Store, SaaS, or high traffic</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">3. What kind of website are you building?</label>
+                    <div class="grid grid-cols-2 gap-2" data-q="goal">
+                        <button type="button" data-val="landing" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Landing Page / Portfolio</div>
+                            <div class="text-slate-500 dark:text-slate-400">Showcase work or product</div>
+                        </button>
+                        <button type="button" data-val="content" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Blog / Docs / Publication</div>
+                            <div class="text-slate-500 dark:text-slate-400">Frequent writing & SEO</div>
+                        </button>
+                        <button type="button" data-val="store" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Online Store (E-Commerce)</div>
+                            <div class="text-slate-500 dark:text-slate-400">Checkout, inventory & shipping</div>
+                        </button>
+                        <button type="button" data-val="app" class="quiz-opt p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-left text-xs hover:border-brand-500 transition-all cursor-pointer">
+                            <div class="font-bold text-slate-900 dark:text-white mb-0.5">Web App / SaaS</div>
+                            <div class="text-slate-500 dark:text-slate-400">Logins, dashboards & databases</div>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="calculateQuizMatch()" class="w-full py-3 rounded-xl font-semibold text-sm bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition-all cursor-pointer">
+                    Reveal My Best Matches
+                </button>
+            </div>
+
+            <!-- Quiz Results Container -->
+            <div id="quizResults" class="hidden space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- 3. Side-by-Side Comparison Modal -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Side-by-Side Comparison</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Comparing difficulty, pricing, trade-offs, and Vercel compatibility</p>
+                </div>
+                <button onclick="closeModal('compareModal')" aria-label="Close comparison" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="compareTableContainer" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <!-- 4. Vercel + GitHub Deployment Guide Modal -->
+    <div id="vercelModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('vercelModal')" aria-label="Close Vercel guide" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white dark:bg-slate-800 text-xs font-semibold mb-4">
+                <svg class="w-3 h-3 fill-current" viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+                <span>Zero-Config Deployment Guide</span>
+            </div>
+
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Deploy This Site on Vercel via GitHub</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">
+                Because this entire application lives inside a single self-contained <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">index.html</code> file with zero build step required, Vercel deploys it automatically in ~15 seconds.
+            </p>
+
+            <div class="space-y-4 text-sm">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">1</span>
+                        Push <code class="font-mono text-xs">index.html</code> to a GitHub Repository
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed mb-2.5">
+                        Create a new repository on GitHub (public or private) and upload this file named <code class="font-mono">index.html</code> in the root folder, or run:
+                    </p>
+                    <div class="relative bg-slate-950 text-slate-200 p-3 rounded-lg font-mono text-xs overflow-x-auto">
+                        <pre id="gitSnippet">git init
+git add index.html
+git commit -m "Initial commit: WebCraft Atlas"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin main</pre>
+                        <button onclick="copyGitSnippet()" id="copyBtn" class="absolute top-2 right-2 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-brand-600 text-white text-xs flex items-center justify-center">2</span>
+                        Import Project in Vercel
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+                        Go to <strong>vercel.com/new</strong>, sign in with GitHub, select your repository, keep Framework Preset as <strong>"Other"</strong> (no build command needed), and click <strong>Deploy</strong>.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                    <div class="font-bold text-emerald-900 dark:text-emerald-300 text-xs mb-1 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Automatic CI/CD Bonus
+                    </div>
+                    <p class="text-emerald-800 dark:text-emerald-200/80 text-xs leading-relaxed">
+                        Every future <code class="font-mono">git push</code> to <code class="font-mono">main</code> will automatically update your live Vercel site with free SSL and global CDN caching!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Data & Interactive Logic -->
+    <script>
+        // Comprehensive Dataset of All 9 Major Website Building Methodologies
+        const methodologies = [
+            {
+                id: 'vanilla',
+                name: 'Vanilla HTML, CSS & JS',
+                tagline: 'Pure web standards with zero frameworks or build steps.',
+                category: 'code',
+                categoryLabel: 'Pure Code',
+                icon: 'file-code-2',
+                accent: 'emerald',
+                summary: 'Writing raw HTML for structure, CSS (or CDN Tailwind) for styling, and browser-native JavaScript for interactivity. It is the bedrock of the entire internet—fast, dependency-free, and immune to framework churn.',
+                bestFor: ['Portfolios & landing pages', 'Interactive single-file tools', 'Learning web fundamentals', 'Ultra-fast static pages'],
+                difficulties: {
+                    technical: { score: 2, label: 'Beginner–Intermediate', detail: 'Requires knowing HTML tags, CSS layouts (Flex/Grid), and basic DOM JavaScript.' },
+                    monetary: { score: 1, label: '$0 / mo (Free)', detail: 'Completely free to write and host on Vercel, GitHub Pages, or Cloudflare Pages.' },
+                    maintenance: { score: 1, label: 'Effortless', detail: 'No npm packages, security patches, or broken dependency updates—works for decades.' },
+                    learning: { score: 2, label: 'Gentle & Foundational', detail: 'Easy to start in an hour; mastering responsive CSS & clean JS takes practice.' }
+                },
+                speedRank: 2,
+                freePossible: true,
+                noCode: false,
+                vercelFit: 'Native & Instant',
+                vercelNote: '100% compatible. Push index.html to GitHub and Vercel serves it directly over its global edge CDN with zero build time.',
+                tools: [
+                    { name: 'VS Code + Live Server', price: 'Free' },
+                    { name: 'Tailwind CSS CDN', price: 'Free' },
+                    { name: 'Vercel / GitHub Pages', price: '$0/mo Hobby' }
+                ],
+                strengths: [
+                    'Zero build tools, zero bundle bloat, and near-instant 100/100 Lighthouse performance.',
+                    'Complete longevity—code written today will still run in browsers 15 years from now.',
+                    'Total creative and structural freedom without fighting framework opinions.'
+                ],
+                weaknesses: [
+                    'No reusable component templates natively—updating a navbar across 20 pages gets repetitive.',
+                    'Managing complex application state (user auth, live carts) becomes messy without a framework.',
+                    'Requires writing responsive styles and accessibility patterns yourself.'
+                ]
+            },
+            {
+                id: 'ai-vibecoding',
+                name: 'AI Code Generators & Vibe Coding',
+                tagline: 'Describe your site in plain English; AI writes & iterates the code.',
+                category: 'ai',
+                categoryLabel: 'AI & Vibe Coding',
+                icon: 'sparkles',
+                accent: 'violet',
+                summary: 'Using conversational AI builders (like v0, Bolt.new, Lovable, or Cursor) to generate full-stack React/Next.js or HTML apps from prompts, screenshots, and iterative chat instructions—syncing directly to GitHub.',
+                bestFor: ['Rapid prototypes & MVPs', 'Founders validating ideas fast', 'Custom UI components', 'Developers accelerating boilerplate'],
+                difficulties: {
+                    technical: { score: 2, label: 'Low to Moderate', detail: 'Prompting is easy, though debugging edge cases or wiring databases requires basic code literacy.' },
+                    monetary: { score: 3, label: '$20 – $50 / mo', detail: 'Free tiers exist, but serious iteration burns AI tokens/credits quickly ($20/mo+ subscriptions).' },
+                    maintenance: { score: 3, label: 'Moderate', detail: 'AI-generated codebases can become tangled if you do not understand the underlying architecture.' },
+                    learning: { score: 1, label: 'Immediate Start', detail: 'You can generate a working live preview in under 3 minutes.' }
+                },
+                speedRank: 1,
+                freePossible: true,
+                noCode: true,
+                vercelFit: 'First-Class Integration',
+                vercelNote: 'Tools like v0 (made by Vercel), Bolt, and Lovable offer 1-click GitHub sync and instant Vercel deployments.',
+                tools: [
+                    { name: 'v0 by Vercel', price: 'Free / $20/mo Premium' },
+                    { name: 'Lovable.dev', price: 'Free / $25/mo Starter' },
+                    { name: 'Bolt.new / Cursor', price: '$20/mo Pro' }
+                ],
+                strengths: [
+                    'Fastest path from raw idea to custom, interactive code that you actually own on GitHub.',
+                    'Eliminates blank-canvas syndrome with modern Tailwind styling and responsive layouts out of the box.',
+                    'No platform lock-in: exports standard React, Next.js, or HTML files.'
+                ],
+                weaknesses: [
+                    'Can enter "bug loops" when fixing one AI error accidentally breaks another feature.',
+                    'Token/credit costs add up during heavy trial-and-error refinement.',
+                    'Security rules, database permissions, and SEO still need careful human review.'
+                ]
+            },
+            {
+                id: 'nocode-builders',
+                name: 'No-Code Website Builders',
+                tagline: 'All-in-one drag-and-drop visual editors with built-in hosting.',
+                category: 'nocode',
+                categoryLabel: 'No-Code Builders',
+                icon: 'mouse-pointer-click',
+                accent: 'amber',
+                summary: 'Hosted platforms like Framer, Wix Studio, and Squarespace where you design visually on a canvas, pick templates, connect a domain, and publish without ever touching code, servers, or Git.',
+                bestFor: ['Local businesses & restaurants', 'Designers (Framer)', 'Wedding/event sites', 'Non-technical solo entrepreneurs'],
+                difficulties: {
+                    technical: { score: 1, label: 'Zero Code Required', detail: '100% visual drag-and-drop interface; anyone who can use slides can build a site.' },
+                    monetary: { score: 3, label: '$16 – $45 / mo', detail: 'Custom domains and removing platform branding require paid monthly plans ($190–$500/yr).' },
+                    maintenance: { score: 1, label: 'Hands-Off', detail: 'Hosting, SSL certificates, security, and backups are completely managed for you.' },
+                    learning: { score: 1, label: 'Very Easy (1–2 Days)', detail: 'Intuitive templates let you launch a polished site in a single weekend.' }
+                },
+                speedRank: 1,
+                freePossible: false,
+                noCode: true,
+                vercelFit: 'Not Needed (Self-Hosted)',
+                vercelNote: 'These platforms bundle proprietary hosting and generally do not export clean code to GitHub/Vercel.',
+                tools: [
+                    { name: 'Framer', price: '$10 – $30/mo' },
+                    { name: 'Squarespace', price: '$16 – $49/mo' },
+                    { name: 'Wix / Wix Studio', price: '$17 – $36/mo' }
+                ],
+                strengths: [
+                    'True all-in-one convenience: visual editor, CMS, forms, analytics, and hosting in one bill.',
+                    'Framer offers silky-smooth animations and Figma-like design precision without code.',
+                    'Zero server maintenance or plugin update anxiety.'
+                ],
+                weaknesses: [
+                    'Strict vendor lock-in: you cannot export your site to host on Vercel if pricing increases.',
+                    'Custom logic, advanced databases, or bespoke integrations hit hard walls quickly.',
+                    'Recurring monthly fees apply forever just to keep a basic static brochure online.'
+                ]
+            },
+            {
+                id: 'visual-lowcode',
+                name: 'Visual Dev & Low-Code Platforms',
+                tagline: 'Granular CSS box-model control or visual web-app logic.',
+                category: 'nocode',
+                categoryLabel: 'Visual & Low-Code',
+                icon: 'layers',
+                accent: 'blue',
+                summary: 'Tools like Webflow (visual HTML/CSS engineering) and Bubble (visual full-stack web apps with databases & workflows). They bridge the gap between simple drag-and-drop builders and custom engineering.',
+                bestFor: ['Marketing sites with custom animations (Webflow)', 'SaaS MVPs & marketplaces (Bubble)', 'Design agencies'],
+                difficulties: {
+                    technical: { score: 3, label: 'Intermediate (Visual Logic)', detail: 'Webflow requires understanding Flexbox, Grid, and CSS classes; Bubble requires database modeling.' },
+                    monetary: { score: 4, label: '$23 – $130+ / mo', detail: 'Site plans, CMS items, and workload units (Bubble) scale up rapidly as traffic grows.' },
+                    maintenance: { score: 2, label: 'Low', detail: 'Infrastructure is managed, though complex visual workflows require careful testing.' },
+                    learning: { score: 4, label: 'Steep Curve (2–4 Weeks)', detail: 'Much harder than Wix; you are essentially programming visually.' }
+                },
+                speedRank: 3,
+                freePossible: false,
+                noCode: true,
+                vercelFit: 'Limited (Webflow Export Only)',
+                vercelNote: 'Webflow allows static HTML/CSS export on paid Workspace plans (without CMS), while Bubble cannot be exported to Vercel.',
+                tools: [
+                    { name: 'Webflow', price: '$18 – $49/mo' },
+                    { name: 'Bubble.io', price: '$32 – $134/mo' },
+                    { name: 'Toddle / Nordcraft', price: 'Free – $20/mo' }
+                ],
+                strengths: [
+                    'Pixel-level control over responsive breakpoints, micro-interactions, and clean semantic markup (Webflow).',
+                    'Bubble lets non-engineers build complex user logins, Stripe payments, and database workflows visually.',
+                    'Empowers designers to ship production websites without waiting on frontend developers.'
+                ],
+                weaknesses: [
+                    'Steep learning curve—nearly as much conceptual effort as learning real HTML/CSS.',
+                    'Expensive tiered pricing when adding team seats, localization, or high database usage.',
+                    'Complete platform lock-in for dynamic CMS or database features.'
+                ]
+            },
+            {
+                id: 'traditional-cms',
+                name: 'Traditional CMS Platforms',
+                tagline: 'Content-first ecosystems powered by themes and plugins.',
+                category: 'cms',
+                categoryLabel: 'CMS Platforms',
+                icon: 'newspaper',
+                accent: 'sky',
+                summary: 'Database-driven publishing systems like WordPress.org (powers ~43% of the web) and Ghost. Built for blogs, news outlets, memberships, and business sites where non-technical editors publish content daily.',
+                bestFor: ['Content-heavy blogs & magazines', 'Paid newsletters & memberships (Ghost)', 'SEO-focused business sites'],
+                difficulties: {
+                    technical: { score: 2, label: 'Beginner–Intermediate', detail: 'Installing themes/plugins requires zero code, though custom PHP/theme edits need dev skills.' },
+                    monetary: { score: 2, label: '$5 – $35 / mo', detail: 'Open-source software is free, but requires managed PHP/MySQL hosting (e.g., SiteGround, Ghost Pro).' },
+                    maintenance: { score: 4, label: 'High (WordPress)', detail: 'WordPress requires regular core, theme, and plugin updates to prevent security vulnerabilities.' },
+                    learning: { score: 2, label: 'Moderate (A Few Days)', detail: 'Dashboard is approachable, though plugin bloat and caching settings can overwhelm beginners.' }
+                },
+                speedRank: 2,
+                freePossible: false,
+                noCode: true,
+                vercelFit: 'Not Ideal (Needs PHP/DB)',
+                vercelNote: 'Traditional WordPress requires a persistent PHP/MySQL server, so it cannot run natively on Vercel unless converted to Headless WP.',
+                tools: [
+                    { name: 'WordPress.org', price: 'Free + $5–$25/mo host' },
+                    { name: 'Ghost (Open Source / Pro)', price: '$9 – $25/mo' },
+                    { name: 'Drupal / Joomla', price: 'Free + Hosting' }
+                ],
+                strengths: [
+                    'Unmatched ecosystem: 60,000+ WordPress plugins for SEO, booking, LMS courses, and forms.',
+                    'Full data ownership—you can migrate your database between any web host anytime.',
+                    'Best-in-class editorial writing and newsletter delivery experience (especially Ghost).'
+                ],
+                weaknesses: [
+                    'Plugin conflicts, slow page speeds, and frequent security patches if poorly maintained.',
+                    'Cannot be hosted natively on serverless platforms like Vercel without headless decoupling.',
+                    'Visual customization often feels clunky unless paired with heavy page builders (Elementor).'
+                ]
+            },
+            {
+                id: 'ecommerce-platforms',
+                name: 'Dedicated E-Commerce Platforms',
+                tagline: 'Battle-tested online stores with payments, tax & shipping built in.',
+                category: 'cms',
+                categoryLabel: 'E-Commerce',
+                icon: 'shopping-bag',
+                accent: 'emerald',
+                summary: 'Turnkey commerce engines like Shopify and WooCommerce engineered specifically to sell physical or digital goods securely—handling PCI compliance, inventory, tax calculation, abandoned carts, and shipping labels.',
+                bestFor: ['Direct-to-consumer (DTC) brands', 'Retail stores & dropshipping', 'Digital downloads & subscriptions'],
+                difficulties: {
+                    technical: { score: 2, label: 'Beginner–Intermediate', detail: 'Store setup is point-and-click; custom storefront themes use Liquid (Shopify) or React.' },
+                    monetary: { score: 4, label: '$29 – $105+ / mo + Fees', detail: 'Monthly subscription plus ~2.4%–2.9% credit card transaction fees and paid apps.' },
+                    maintenance: { score: 1, label: 'Very Low (Shopify)', detail: 'Shopify handles Black Friday traffic spikes, PCI security, and checkout uptime automatically.' },
+                    learning: { score: 2, label: 'Easy to Launch', detail: 'You can list products and accept real credit cards within a single afternoon.' }
+                },
+                speedRank: 2,
+                freePossible: false,
+                noCode: true,
+                vercelFit: 'Headless Storefront Only',
+                vercelNote: 'Standard Shopify hosts itself, OR you can use Vercel’s Next.js Commerce starter to connect Shopify’s API to a custom Vercel frontend.',
+                tools: [
+                    { name: 'Shopify', price: '$29 – $299/mo + fees' },
+                    { name: 'WooCommerce (WordPress)', price: 'Free + Hosting + Extensions' },
+                    { name: 'Lemon Squeezy / Gumroad', price: '$0/mo + 5%–10% fee' }
+                ],
+                strengths: [
+                    'Highest-converting checkout flows on the internet (Shop Pay) with instant fraud protection.',
+                    'Built-in inventory sync, multi-currency, shipping label printing, and POS integration.',
+                    'Scales effortlessly from 1 order a week to 10,000 orders per minute.'
+                ],
+                weaknesses: [
+                    'Monthly app subscriptions (reviews, upsells, subscriptions) can quietly balloon costs to $150+/mo.',
+                    'Blogging and non-commerce page layouts are basic compared to dedicated CMS tools.',
+                    'Transaction surcharges if you do not use the platform’s native payment processor.'
+                ]
+            },
+            {
+                id: 'ssg',
+                name: 'Static Site Generators (SSG)',
+                tagline: 'Pre-built HTML pages compiled from Markdown & components.',
+                category: 'code',
+                categoryLabel: 'Static Site Generators',
+                icon: 'zap',
+                accent: 'amber',
+                summary: 'Modern developer tools like Astro, Hugo, and Eleventy that take Markdown files and UI components, pre-render them into pure static HTML at build time, and serve them at lightning speed from a CDN.',
+                bestFor: ['Developer blogs & documentation', 'High-SEO marketing websites', 'Content sites needing 100/100 speed'],
+                difficulties: {
+                    technical: { score: 3, label: 'Intermediate Developer', detail: 'Requires terminal/CLI usage, Git workflow, Markdown, and component templating.' },
+                    monetary: { score: 1, label: '$0 / mo (Free)', detail: 'Static files cost practically nothing to serve—free on Vercel, Netlify, or Cloudflare.' },
+                    maintenance: { score: 2, label: 'Low', detail: 'No live database to hack or crash; occasional dependency updates via npm.' },
+                    learning: { score: 3, label: 'Moderate (1 Week)', detail: 'Astro is very approachable if you know basic HTML/JS; Hugo uses Go templates.' }
+                },
+                speedRank: 3,
+                freePossible: true,
+                noCode: false,
+                vercelFit: 'First-Class & Zero-Config',
+                vercelNote: 'Vercel auto-detects Astro, Hugo, and Eleventy from your GitHub repo, runs the build command, and deploys globally on every push.',
+                tools: [
+                    { name: 'Astro', price: 'Open Source ($0)' },
+                    { name: 'Hugo', price: 'Open Source ($0)' },
+                    { name: 'Eleventy (11ty) / Docusaurus', price: 'Open Source ($0)' }
+                ],
+                strengths: [
+                    'Unbeatable Core Web Vitals and SEO: ships zero unnecessary JavaScript by default (Astro Islands).',
+                    'Bulletproof security—there is no live database or server runtime for attackers to exploit.',
+                    'Version-controlled content: your entire site and blog posts live cleanly in Git.'
+                ],
+                weaknesses: [
+                    'Non-technical writers hate editing Markdown files in GitHub without adding a Headless CMS.',
+                    'Not suitable for personalized real-time dashboards or user-generated content without APIs.',
+                    'Large sites with 50,000+ pages can experience slower build times.'
+                ]
+            },
+            {
+                id: 'fullstack-frameworks',
+                name: 'Modern Full-Stack Frameworks',
+                tagline: 'Production-grade React/Svelte architectures for dynamic web apps.',
+                category: 'code',
+                categoryLabel: 'Full-Stack Code',
+                icon: 'cpu',
+                accent: 'brand',
+                summary: 'The industry standard for custom web applications: Next.js (React), SvelteKit, Nuxt (Vue), and Remix. They seamlessly combine server-side rendering (SSR), API routes, authentication, and rich client interactivity.',
+                bestFor: ['SaaS products & AI web apps', 'Social platforms & dashboards', 'Complex custom startups'],
+                difficulties: {
+                    technical: { score: 5, label: 'Advanced Software Engineering', detail: 'Requires strong JavaScript/TypeScript, async state, routing, databases, and auth knowledge.' },
+                    monetary: { score: 2, label: '$0 – $20+ / mo', detail: 'Generous free tiers on Vercel + Supabase/Neon; scales to $20+/mo Pro plans as usage grows.' },
+                    maintenance: { score: 4, label: 'Ongoing Engineering', detail: 'Requires managing framework upgrades, API security, database migrations, and monitoring.' },
+                    learning: { score: 5, label: 'Steep (Months to Master)', detail: 'High ceiling of power, but concepts like hydration, caching, and server actions take time.' }
+                },
+                speedRank: 4,
+                freePossible: true,
+                noCode: false,
+                vercelFit: 'Built Specifically for Vercel',
+                vercelNote: 'Vercel created Next.js and maintains first-party adapters for SvelteKit, Nuxt, and Remix—including edge functions and preview URLs.',
+                tools: [
+                    { name: 'Next.js (React)', price: 'Open Source ($0)' },
+                    { name: 'SvelteKit', price: 'Open Source ($0)' },
+                    { name: 'Nuxt (Vue) / Remix', price: 'Open Source ($0)' }
+                ],
+                strengths: [
+                    'Zero limits: if you can imagine a feature—AI streaming, real-time multiplayer, custom billing—you can build it.',
+                    'Instant GitHub PR Preview Deployments on Vercel let teams test every branch live.',
+                    'Massive hiring pool and library ecosystem (Auth.js, Stripe SDK, Prisma, Tailwind).'
+                ],
+                weaknesses: [
+                    'Overkill for a simple 5-page brochure or personal portfolio.',
+                    'Rapidly evolving APIs and breaking changes require ongoing developer maintenance.',
+                    'Higher cognitive overhead compared to vanilla web standards or no-code tools.'
+                ]
+            },
+            {
+                id: 'headless-jamstack',
+                name: 'Headless CMS + Composable Stack',
+                tagline: 'Decoupled content dashboard paired with a custom frontend.',
+                category: 'cms',
+                categoryLabel: 'Headless Architecture',
+                icon: 'blocks',
+                accent: 'rose',
+                summary: 'Separating your content backend (Sanity, Contentful, Strapi, Payload) from your frontend (Next.js or Astro). Marketing teams edit content in a friendly studio UI while developers deploy a blazing-fast frontend on Vercel.',
+                bestFor: ['Mid-to-large company websites', 'Multi-channel content (web + mobile app)', 'Teams with both devs & marketers'],
+                difficulties: {
+                    technical: { score: 4, label: 'Intermediate–Advanced', detail: 'Requires defining content schemas, fetching GraphQL/REST APIs, and configuring webhooks.' },
+                    monetary: { score: 3, label: '$0 – $99+ / mo', detail: 'Generous developer free tiers, but team seats and API quotas jump steeply on business tiers.' },
+                    maintenance: { score: 3, label: 'Moderate', detail: 'Two separate systems (CMS + Frontend) to keep in sync via build webhooks.' },
+                    learning: { score: 4, label: 'Moderate–Steep', detail: 'Requires architecting both the content model and the frontend rendering.' }
+                },
+                speedRank: 4,
+                freePossible: true,
+                noCode: false,
+                vercelFit: 'Optimal Architecture',
+                vercelNote: 'Vercel integrates natively with Sanity, Contentful, and Payload CMS—triggering automatic rebuilds whenever an editor hits Publish.',
+                tools: [
+                    { name: 'Sanity.io', price: 'Free / $15/seat/mo' },
+                    { name: 'Payload CMS (Next.js native)', price: 'Open Source ($0)' },
+                    { name: 'Contentful / Strapi', price: 'Free – $300/mo' }
+                ],
+                strengths: [
+                    'Best of both worlds: marketers get an intuitive visual editor while developers keep a modern React/Astro stack.',
+                    'Omnichannel ready: the exact same content API can feed your website, iOS app, and email newsletters.',
+                    'Clean structured content without messy HTML inline styling.'
+                ],
+                weaknesses: [
+                    'More moving parts and initial setup time than a monolithic CMS like WordPress.',
+                    'Live visual page preview requires extra engineering configuration.',
+                    'Enterprise seat pricing on SaaS headless CMS platforms can escalate quickly.'
+                ]
+            }
+        ];
+
+        // State Management
+        let state = {
+            category: 'all',
+            search: '',
+            sort: 'default',
+            freeOnly: false,
+            noCodeOnly: false,
+            vercelNative: false,
+            compareList: [],
+            quizAnswers: { skill: null, budget: null, goal: null }
+        };
+
+        // Helper: Render Difficulty Meter (1 to 5 scale)
+        function renderMeter(score, colorClass) {
+            let bars = '';
+            for (let i = 1; i <= 5; i++) {
+                const active = i <= score;
+                bars += `<span class="h-1.5 flex-1 rounded-full ${active ? colorClass : 'bg-slate-200 dark:bg-slate-700/80'}"></span>`;
+            }
+            return `<div class="flex gap-1 w-20">${bars}</div>`;
+        }
+
+        // Helper: Get color styles per difficulty score
+        function getDiffBadgeColor(score, invertGood = false) {
+            // For difficulty/cost: 1 is easy/cheap (emerald), 5 is hard/expensive (rose)
+            if (score <= 2) return 'text-emerald-600 dark:text-emerald-400 bg-emerald-500';
+            if (score === 3) return 'text-amber-600 dark:text-amber-400 bg-amber-500';
+            return 'text-rose-600 dark:text-rose-400 bg-rose-500';
+        }
+
+        // Render Main Cards Grid
+        function renderGrid() {
+            const grid = document.getElementById('methodsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('resultsCount');
+
+            let filtered = methodologies.filter(m => {
+                if (state.category !== 'all' && m.category !== state.category) return false;
+                if (state.freeOnly && !m.freePossible) return false;
+                if (state.noCodeOnly && !m.noCode) return false;
+                if (state.vercelNative && (m.id === 'nocode-builders' || m.id === 'traditional-cms')) return false;
+
+                if (state.search.trim() !== '') {
+                    const q = state.search.toLowerCase();
+                    const inName = m.name.toLowerCase().includes(q);
+                    const inSummary = m.summary.toLowerCase().includes(q);
+                    const inTools = m.tools.some(t => t.name.toLowerCase().includes(q));
+                    const inBest = m.bestFor.some(b => b.toLowerCase().includes(q));
+                    if (!inName && !inSummary && !inTools && !inBest) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            if (state.sort === 'tech-asc') filtered.sort((a, b) => a.difficulties.technical.score - b.difficulties.technical.score);
+            if (state.sort === 'tech-desc') filtered.sort((a, b) => b.difficulties.technical.score - a.difficulties.technical.score);
+            if (state.sort === 'cost-asc') filtered.sort((a, b) => a.difficulties.monetary.score - b.difficulties.monetary.score);
+            if (state.sort === 'cost-desc') filtered.sort((a, b) => b.difficulties.monetary.score - a.difficulties.monetary.score);
+            if (state.sort === 'speed-asc') filtered.sort((a, b) => a.speedRank - b.speedRank);
+
+            countLabel.textContent = `Showing ${filtered.length} of ${methodologies.length} methodologies`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(m => {
+                const isCompared = state.compareList.includes(m.id);
+                const techColor = getDiffBadgeColor(m.difficulties.technical.score);
+                const costColor = getDiffBadgeColor(m.difficulties.monetary.score);
+                const maintColor = getDiffBadgeColor(m.difficulties.maintenance.score);
+
+                return `
+                <article class="card-hover flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border ${isCompared ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200/90 dark:border-slate-800'} p-5 sm:p-6 shadow-xs">
+                    <div>
+                        <!-- Top Row: Icon, Category & Compare Toggle -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/80 border border-brand-100 dark:border-brand-900 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="${m.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${m.categoryLabel}</span>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">${m.name}</h3>
+                                </div>
+                            </div>
+                            <button onclick="toggleCompare('${m.id}')" title="Compare this method" class="p-2 rounded-xl border ${isCompared ? 'bg-brand-600 border-brand-600 text-white' : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-brand-600'} transition-colors cursor-pointer shrink-0">
+                                <i data-lucide="${isCompared ? 'check' : 'scale'}" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            ${m.tagline}
+                        </p>
+
+                        <!-- Multi-Dimensional Difficulty Breakdown Box -->
+                        <div class="bg-slate-50/90 dark:bg-slate-950/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-800/90 space-y-2.5 mb-5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i> Coding Skill
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-slate-700 dark:text-slate-200">${m.difficulties.technical.score}/5</span>
+                                    ${renderMeter(m.difficulties.technical.score, techColor.split(' ').pop())}
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Monetary Cost
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-slate-700 dark:text-slate-200">${m.difficulties.monetary.label.split(' ')[0]}</span>
+                                    ${renderMeter(m.difficulties.monetary.score, costColor.split(' ').pop())}
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                                    <i data-lucide="wrench" class="w-3.5 h-3.5"></i> Maintenance
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-slate-700 dark:text-slate-200">${m.difficulties.maintenance.score}/5</span>
+                                    ${renderMeter(m.difficulties.maintenance.score, maintColor.split(' ').pop())}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Snapshot Strength & Weakness -->
+                        <div class="space-y-2 text-xs mb-5">
+                            <div class="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Strength:</strong> ${m.strengths[0]}</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-slate-700 dark:text-slate-300">
+                                <i data-lucide="minus-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-slate-900 dark:text-white">Catch:</strong> ${m.weaknesses[0]}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer: Tools & Deep Dive CTA -->
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1 overflow-hidden">
+                            ${m.tools.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate max-w-[115px]">${t.name.split(' ')[0]}</span>`).join('')}
+                        </div>
+                        <button onclick="openDetailModal('${m.id}')" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 shrink-0 cursor-pointer group">
+                            <span>Full Breakdown</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Open Deep-Dive Modal for a Specific Methodology
+        function openDetailModal(id) {
+            const m = methodologies.find(item => item.id === id);
+            if (!m) return;
+
+            const container = document.getElementById('detailModalContent');
+            container.innerHTML = `
+                <div class="p-6 sm:p-8">
+                    <!-- Header -->
+                    <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20 shrink-0">
+                                <i data-lucide="${m.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${m.categoryLabel}</span>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${m.name}</h2>
+                            </div>
+                        </div>
+                        <button onclick="closeModal('detailModal')" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Overview -->
+                    <div class="mt-5">
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${m.summary}</p>
+                    </div>
+
+                    <!-- 4-Dimension Difficulty Breakdown -->
+                    <div class="mt-6">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Multi-Dimensional Difficulty & Cost Profile</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${Object.entries({
+                                'Technical / Coding Difficulty': m.difficulties.technical,
+                                'Monetary Cost': m.difficulties.monetary,
+                                'Ongoing Maintenance': m.difficulties.maintenance,
+                                'Learning Curve': m.difficulties.learning
+                            }).map(([title, obj]) => `
+                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${title}</span>
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white">${obj.score}/5</span>
+                                    </div>
+                                    <div class="text-sm font-bold text-brand-600 dark:text-brand-400 mb-1">${obj.label}</div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${obj.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Strengths & Weaknesses Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/60">
+                            <h4 class="font-display font-bold text-sm text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5 mb-3">
+                                <i data-lucide="thumbs-up" class="w-4 h-4 text-emerald-600"></i> Core Strengths
+                            </h4>
+                            <ul class="space-y-2 text-xs text-emerald-950 dark:text-emerald-100/90 leading-relaxed">
+                                ${m.strengths.map(s => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">•</span><span>${s}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-800/60">
+                            <h4 class="font-display font-bold text-sm text-rose-900 dark:text-rose-300 flex items-center gap-1.5 mb-3">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Weaknesses & Catches
+                            </h4>
+                            <ul class="space-y-2 text-xs text-rose-950 dark:text-rose-100/90 leading-relaxed">
+                                ${m.weaknesses.map(w => `<li class="flex items-start gap-2"><span class="text-rose-500 font-bold">•</span><span>${w}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Popular Tools & Pricing + Best Use Cases -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Popular Tools & 2026 Pricing</h4>
+                            <div class="space-y-2">
+                                ${m.tools.map(t => `
+                                    <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+                                        <span class="font-semibold text-slate-800 dark:text-slate-200">${t.name}</span>
+                                        <span class="font-mono text-slate-500 dark:text-slate-400">${t.price}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Ideal Use Cases</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${m.bestFor.map(b => `<span class="px-2.5 py-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60 text-xs font-medium">${b}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vercel & GitHub Compatibility Banner -->
+                    <div class="mt-6 p-4 rounded-xl bg-slate-900 text-white flex items-start gap-3">
+                        <svg class="w-4 h-4 fill-current shrink-0 mt-0.5" viewBox="0 0 76 65"><path d="M37.5274 0L75.0548 65H0L37.5274 0Z"/></svg>
+                        <div class="text-xs">
+                            <div class="font-bold text-white mb-0.5">GitHub + Vercel Hosting Fit: <span class="text-brand-300">${m.vercelFit}</span></div>
+                            <p class="text-slate-300 leading-relaxed">${m.vercelNote}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Side-by-Side Comparison Logic
+        function toggleCompare(id) {
+            const idx = state.compareList.indexOf(id);
+            if (idx > -1) {
+                state.compareList.splice(idx, 1);
+            } else {
+                if (state.compareList.length >= 3) {
+                    state.compareList.shift(); // Keep max 3 items
+                }
+                state.compareList.push(id);
+            }
+            updateCompareBar();
+            renderGrid();
+        }
+
+        function clearCompare() {
+            state.compareList = [];
+            updateCompareBar();
+            renderGrid();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const count = document.getElementById('compareCount');
+            const pills = document.getElementById('comparePills');
+
+            if (state.compareList.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            count.textContent = state.compareList.length;
+            pills.innerHTML = state.compareList.map(id => {
+                const m = methodologies.find(item => item.id === id);
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium">
+                    ${m.name.split(' ')[0]}
+                    <button onclick="toggleCompare('${id}')" class="text-slate-400 hover:text-white ml-0.5 cursor-pointer">&times;</button>
+                </span>`;
+            }).join('');
+        }
+
+        function openCompareModal() {
+            if (state.compareList.length === 0) return;
+            const selected = state.compareList.map(id => methodologies.find(m => m.id === id));
+            const container = document.getElementById('compareTableContainer');
+
+            container.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800">
+                            <th class="py-3 px-3 font-semibold text-slate-500 dark:text-slate-400 w-36">Criteria</th>
+                            ${selected.map(m => `<th class="py-3 px-4 font-display font-bold text-slate-900 dark:text-white text-base">${m.name}</th>`).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">Coding Difficulty</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4 font-semibold">${m.difficulties.technical.score}/5 — ${m.difficulties.technical.label}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">Monthly Cost</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4 font-semibold text-emerald-600 dark:text-emerald-400">${m.difficulties.monetary.label}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">Maintenance</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4">${m.difficulties.maintenance.label} (${m.difficulties.maintenance.score}/5)</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-slate-600 dark:text-slate-400">Vercel + GitHub</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4 font-medium">${m.vercelFit}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400 align-top">Top Strengths</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4 align-top text-xs leading-relaxed"><ul class="list-disc pl-4 space-y-1">${m.strengths.map(s => `<li>${s}</li>`).join('')}</ul></td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="py-3.5 px-3 font-semibold text-rose-600 dark:text-rose-400 align-top">Key Weaknesses</td>
+                            ${selected.map(m => `<td class="py-3.5 px-4 align-top text-xs leading-relaxed"><ul class="list-disc pl-4 space-y-1">${m.weaknesses.map(w => `<li>${w}</li>`).join('')}</ul></td>`).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('compareModal').classList.remove('hidden');
+        }
+
+        // Quiz Recommender Logic
+        function openQuizModal() {
+            document.getElementById('quizBody').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('quizModal').classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.quiz-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const group = btn.parentElement;
+                const qKey = group.dataset.q;
+                group.querySelectorAll('.quiz-opt').forEach(b => {
+                    b.classList.remove('border-brand-600', 'bg-brand-50', 'dark:bg-brand-950/60', 'ring-2', 'ring-brand-500/20');
+                });
+                btn.classList.add('border-brand-600', 'bg-brand-50', 'dark:bg-brand-950/60', 'ring-2', 'ring-brand-500/20');
+                state.quizAnswers[qKey] = btn.dataset.val;
+            });
+        });
+
+        function calculateQuizMatch() {
+            const { skill, budget, goal } = state.quizAnswers;
+            // Default gentle selections if user didn't click all 3
+            const s = skill || 'basic';
+            const b = budget || 'free';
+            const g = goal || 'landing';
+
+            // Score each methodology based on answers
+            const scored = methodologies.map(m => {
+                let points = 0;
+
+                // Skill matching
+                if (s === 'none') {
+                    if (m.noCode) points += 5;
+                    if (m.difficulties.technical.score >= 4) points -= 5;
+                } else if (s === 'basic') {
+                    if (m.difficulties.technical.score <= 3) points += 4;
+                    if (m.id === 'ai-vibecoding' || m.id === 'vanilla' || m.id === 'ssg') points += 3;
+                } else if (s === 'pro') {
+                    if (m.category === 'code' || m.id === 'headless-jamstack') points += 5;
+                }
+
+                // Budget matching
+                if (b === 'free') {
+                    if (m.freePossible) points += 5;
+                    else points -= 4;
+                } else if (b === 'low') {
+                    if (m.difficulties.monetary.score <= 3) points += 3;
+                } else if (b === 'scale') {
+                    if (m.id === 'fullstack-frameworks' || m.id === 'ecommerce-platforms' || m.id === 'headless-jamstack') points += 3;
+                }
+
+                // Project goal matching
+                if (g === 'landing') {
+                    if (['vanilla', 'ai-vibecoding', 'nocode-builders', 'ssg'].includes(m.id)) points += 4;
+                } else if (g === 'content') {
+                    if (['ssg', 'traditional-cms', 'headless-jamstack'].includes(m.id)) points += 5;
+                } else if (g === 'store') {
+                    if (m.id === 'ecommerce-platforms') points += 8;
+                    if (m.id === 'fullstack-frameworks') points += 2;
+                } else if (g === 'app') {
+                    if (['fullstack-frameworks', 'ai-vibecoding', 'visual-lowcode'].includes(m.id)) points += 6;
+                }
+
+                return { method: m, points };
+            }).sort((a, b) => b.points - a.points);
+
+            const topTwo = scored.slice(0, 2);
+            const resultsDiv = document.getElementById('quizResults');
+            document.getElementById('quizBody').classList.add('hidden');
+            resultsDiv.classList.remove('hidden');
+
+            resultsDiv.innerHTML = `
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-900 dark:text-emerald-200">
+                    Based on your preferences, here are your top 2 tailored ways to build:
+                </div>
+                ${topTwo.map((item, idx) => `
+                    <div class="p-4 rounded-xl border ${idx === 0 ? 'border-brand-500 bg-brand-50/30 dark:bg-brand-950/20' : 'border-slate-200 dark:border-slate-800'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                                ${idx === 0 ? '★ #1 Best Match' : '#2 Strong Runner-Up'}
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">${item.method.difficulties.monetary.label}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">${item.method.name}</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">${item.method.summary}</p>
+                        <button onclick="closeModal('quizModal'); openDetailModal('${item.method.id}')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline cursor-pointer">
+                            Inspect Full Pros, Cons & Tools →
+                        </button>
+                    </div>
+                `).join('')}
+                <div class="pt-2 flex justify-between items-center">
+                    <button onclick="openQuizModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+                        ← Retake Quiz
+                    </button>
+                    <button onclick="closeModal('quizModal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            `;
+        }
+
+        // Modal Utilities
+        function openVercelModal() {
+            document.getElementById('vercelModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Close modals on backdrop click or Escape key
+        ['detailModal', 'quizModal', 'compareModal', 'vercelModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['detailModal', 'quizModal', 'compareModal', 'vercelModal'].forEach(closeModal);
+            }
+        });
+
+        // Copy Git commands using execCommand fallback for universal iframe/browser support
+        function copyGitSnippet() {
+            const text = document.getElementById('gitSnippet').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btn = document.getElementById('copyBtn');
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+        }
+
+        // Filter Event Listeners
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'font-semibold');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                });
+                btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                btn.classList.add('bg-brand-600', 'text-white', 'font-semibold');
+                state.category = btn.dataset.cat;
+                renderGrid();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            state.search = e.target.value;
+            renderGrid();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            state.sort = e.target.value;
+            renderGrid();
+        });
+
+        function setupToggleChip(id, stateKey) {
+            const el = document.getElementById(id);
+            el.addEventListener('click', () => {
+                state[stateKey] = !state[stateKey];
+                if (state[stateKey]) {
+                    el.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
+                    el.classList.remove('bg-slate-50', 'dark:bg-slate-800/60', 'text-slate-600', 'dark:text-slate-300');
+                } else {
+                    el.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+                    el.classList.add('bg-slate-50', 'dark:bg-slate-800/60', 'text-slate-600', 'dark:text-slate-300');
+                }
+                renderGrid();
+            });
+        }
+
+        setupToggleChip('filterFreeOnly', 'freeOnly');
+        setupToggleChip('filterNoCodeOnly', 'noCodeOnly');
+        setupToggleChip('filterVercelNative', 'vercelNative');
+
+        function resetAllFilters() {
+            state.category = 'all';
+            state.search = '';
+            state.sort = 'default';
+            state.freeOnly = false;
+            state.noCodeOnly = false;
+            state.vercelNative = false;
+
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            document.querySelectorAll('.cat-btn').forEach((b, i) => {
+                if (i === 0) {
+                    b.classList.add('bg-brand-600', 'text-white', 'font-semibold');
+                    b.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                } else {
+                    b.classList.remove('bg-brand-600', 'text-white', 'font-semibold');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                }
+            });
+            document.querySelectorAll('.toggle-chip').forEach(el => {
+                el.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+                el.classList.add('bg-slate-50', 'dark:bg-slate-800/60', 'text-slate-600', 'dark:text-slate-300');
+            });
+            renderGrid();
+        }
+
+        // Theme Toggle (Respects system preference + manual override)
+        const themeToggle = document.getElementById('themeToggle');
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGrid();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
